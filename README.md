@@ -26,6 +26,16 @@ It guides Claude through a five-step workflow, pausing for your approval at each
 | `template/` | The complete working engine (Vite + Three.js) to copy and re-theme; start with `template/TEMPLATE.md` |
 | `scripts/` | `shot.cjs` (headless screenshots), `qr-check.cjs` (checks the rendered QR scans), `crop.cjs` |
 
+## Requirements
+- Node.js 18+ and `npm install` inside `template/` (Vite 5 + Three.js 0.170).
+- Optional: Playwright with Chromium, only for `scripts/shot.cjs`; `pngjs` + `jsqr` only for the QR and crop scripts.
+
+## What the scripts do
+They're all local: no network calls, no secrets, nothing written outside the folder you choose.
+- `scripts/shot.cjs` opens your locally running preview (`localhost`) in headless Chromium and saves PNG screenshots.
+- `scripts/qr-check.cjs` reads a local PNG and tries to decode the QR code in it.
+- `scripts/crop.cjs` reads a local PNG and writes a cropped copy.
+
 ## Install
 - **claude.ai:** Settings → Capabilities → Skills → upload a zip of this repo (or the `.skill` file).
 - **Claude Code:** copy this folder to `~/.claude/skills/3d-world-card/`, or to
@@ -40,3 +50,6 @@ npm install
 npm run dev
 ```
 Edit `src/config.js` first (name, links, QR target, layout, colours).
+
+## License
+MIT © 2026 Graciella Lanuza. See [LICENSE](LICENSE).
